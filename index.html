@@ -988,6 +988,49 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
 .site-card__cat strong { color: var(--c-accent); font-weight: 700; }
 .site-card[data-hidden] { display: none; }
 
+/* ===== appearance refresh (2026-12): one cover colour per category ===== */
+.site-card[data-category="game"] .site-card__cover::before {
+  background:
+    radial-gradient(120% 90% at 16% 10%, rgba(111, 232, 210, .55), transparent 58%),
+    radial-gradient(90% 80% at 88% 92%, rgba(23, 179, 157, .45), transparent 62%),
+    linear-gradient(150deg, #0d2b26, #081a16 55%, #0e2a24);
+}
+.site-card[data-category="forum"] .site-card__cover::before {
+  background:
+    radial-gradient(120% 90% at 16% 10%, rgba(255, 211, 154, .55), transparent 58%),
+    radial-gradient(90% 80% at 88% 92%, rgba(240, 146, 31, .45), transparent 62%),
+    linear-gradient(150deg, #2e1f0c, #1a1208 55%, #241a0d);
+}
+.site-card[data-category="video"] .site-card__cover::before {
+  background:
+    radial-gradient(120% 90% at 16% 10%, rgba(195, 180, 255, .55), transparent 58%),
+    radial-gradient(90% 80% at 88% 92%, rgba(122, 92, 240, .5), transparent 62%),
+    linear-gradient(150deg, #221a3d, #120e22 55%, #1b1533);
+}
+.site-card[data-category="illustration"] .site-card__cover::before {
+  background:
+    radial-gradient(120% 90% at 16% 10%, rgba(255, 183, 213, .55), transparent 58%),
+    radial-gradient(90% 80% at 88% 92%, rgba(236, 72, 153, .42), transparent 62%),
+    linear-gradient(150deg, #33162a, #1d0d18 55%, #2a1224);
+}
+.site-card[data-category="tool"] .site-card__cover::before {
+  background:
+    radial-gradient(120% 90% at 16% 10%, rgba(134, 239, 172, .5), transparent 58%),
+    radial-gradient(90% 80% at 88% 92%, rgba(34, 197, 94, .42), transparent 62%),
+    linear-gradient(150deg, #0f2a1a, #081a10 55%, #0e2418);
+}
+.site-card[data-category="other"] .site-card__cover::before {
+  background:
+    radial-gradient(120% 90% at 16% 10%, rgba(147, 197, 253, .5), transparent 58%),
+    radial-gradient(90% 80% at 88% 92%, rgba(59, 130, 246, .4), transparent 62%),
+    linear-gradient(150deg, #16233a, #0b1220 55%, #131f31);
+}
+.site-card__glyph .icon { transition: transform var(--dur-slow) var(--ease-spring); }
+.site-card:hover .site-card__glyph { transform: scale(1.1) rotate(-3deg); }
+.site-card__cover { aspect-ratio: 16 / 7; }
+.catfilter button[aria-pressed="true"] { box-shadow: var(--shadow-sm); }
+.site-card__body { padding: 1.05rem 1.25rem 1.2rem; }
+
 @media (max-width: 680px) {
   .profile-card { grid-template-columns: 1fr; }
   .profile-card__avatar { width: 60px; height: 60px; }
@@ -1120,7 +1163,7 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
         <dl class="hero__facts">
           <div><dt>资源站</dt><dd>9<small>个</small></dd></div>
           <div><dt>个人主页</dt><dd>2<small>个</small></dd></div>
-          <div><dt>最近更新</dt><dd>2026<small>年 11 月</small></dd></div>
+          <div><dt>最近更新</dt><dd>2026<small>年 12 月</small></dd></div>
         </dl>
       </div>
       <aside class="hero__side" aria-label="个人界面">
@@ -1155,7 +1198,7 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
             </a>
           </div>
           <div class="panel-card__foot">
-            <span>2 个主页 · 2026-11 更新</span>
+            <span>2 个主页 · 2026-12 更新</span>
             <a href="#profile">查看全部 →</a>
           </div>
         </div>
@@ -1180,7 +1223,7 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
         <button type="button" data-cat="tool" aria-pressed="false">工具</button>
         <button type="button" data-cat="other" aria-pressed="false">其他</button>
       </div>
-      <div class="grid grid--2" data-reveal-stagger>
+      <div class="grid grid--3" data-reveal-stagger>
         <article class="card card--spotlight site-card" data-category="game" data-reveal>
           <div class="site-card__cover">
             <span class="site-card__badge">游戏资源 · 文件库</span>
