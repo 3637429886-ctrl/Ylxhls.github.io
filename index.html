@@ -1035,6 +1035,52 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
   .profile-card { grid-template-columns: 1fr; }
   .profile-card__avatar { width: 60px; height: 60px; }
 }
+
+/* ===== private vault (hidden entry) ===== */
+[data-vault-trigger] { user-select: none; -webkit-user-select: none; }
+.vaultdialog {
+  width: min(42rem, calc(100vw - 2rem));
+  max-height: min(86vh, 44rem);
+  margin: min(8vh, 4rem) auto auto;
+  padding: 0;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius-xl);
+  background: var(--c-surface);
+  color: var(--c-text);
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .55);
+  overflow: hidden;
+}
+.vaultdialog::backdrop { background: color-mix(in oklab, #04070c 66%, transparent); backdrop-filter: blur(6px); }
+.vaultdialog[open] { animation: search-in var(--dur-slow) var(--ease-out) both; }
+.vault__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid var(--c-line); }
+.vault__title { font-size: var(--fs-md); font-weight: 800; letter-spacing: -.01em; }
+.vault__close { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: var(--c-text-muted); flex: none; }
+.vault__close:hover { background: color-mix(in oklab, var(--c-text) 8%, transparent); color: var(--c-text); }
+.vault__body { padding: 1.2rem; display: grid; gap: .9rem; max-height: calc(min(86vh, 44rem) - 69px); overflow-y: auto; }
+.vault__body section { display: grid; gap: .9rem; }
+.vault__body section[hidden] { display: none; }
+.vault__note { font-size: var(--fs-sm); color: var(--c-text-muted); line-height: 1.75; }
+.vault__note strong { color: var(--c-text); }
+.vault__field { display: grid; gap: .4rem; font-size: var(--fs-sm); font-weight: 650; }
+.vault__input, .vault__textarea {
+  width: 100%;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--c-surface-2);
+  color: var(--c-text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  padding: .7rem .85rem;
+  outline: 0;
+}
+.vault__input:focus, .vault__textarea:focus { border-color: var(--c-accent); box-shadow: 0 0 0 3px var(--c-accent-soft); }
+.vault__textarea { min-height: 16rem; resize: vertical; line-height: 1.75; }
+.vault__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.vault__actions .btn { min-height: 42px; padding: .55rem 1rem; font-size: var(--fs-sm); }
+.vault__error { display: none; font-size: var(--fs-sm); color: #d64545; }
+.vault__error[data-show] { display: block; }
+.vault__status { font-size: var(--fs-xs); color: var(--c-text-faint); }
+.vault__file { display: none; }
 </style>
 </head>
 <body>
@@ -1602,7 +1648,7 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
   </div>
   <div class="footer__legal">
     <div class="shell shell--wide footer__legal-inner">
-      <p>© <span data-year>2026</span> Ylxhls · 本站仅提供资源站入口与索引，不存储任何文件；资源版权归原作者所有。</p>
+      <p>© <span data-year>2026</span> <span data-vault-trigger>Ylxhls</span> · 本站仅提供资源站入口与索引，不存储任何文件；资源版权归原作者所有。</p>
       <p>建议使用最新版 Chrome / Edge / Firefox 浏览 · 页面无第三方追踪脚本</p>
     </div>
   </div>
@@ -1619,6 +1665,58 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
     <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
     <span><kbd>↵</kbd> 打开</span>
     <span><kbd>Esc</kbd> 关闭</span>
+  </div>
+</dialog>
+
+<dialog class="vaultdialog" data-vault aria-label="私人信息">
+  <div class="vault__head">
+    <h2 class="vault__title">私人信息</h2>
+    <button class="vault__close" type="button" data-vault-close aria-label="关闭">
+      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+    </button>
+  </div>
+  <div class="vault__body">
+    <section data-vault-setup hidden>
+      <p class="vault__note"><strong>第一次使用，先设置一个密码。</strong>信息只会用这个密码加密后存在当前浏览器里，不会上传到网页或 GitHub，别人打开这个网页也看不到。换设备或清浏览器数据前，请先导出加密备份。密码忘了无法找回。</p>
+      <label class="vault__field">设置密码（至少 6 位，建议用一句长一点的话）
+        <input class="vault__input" type="password" data-vault-new-password autocomplete="new-password">
+      </label>
+      <label class="vault__field">再输一次
+        <input class="vault__input" type="password" data-vault-new-password2 autocomplete="new-password">
+      </label>
+      <p class="vault__error" data-vault-error role="alert"></p>
+      <div class="vault__actions">
+        <button class="btn btn--primary" type="button" data-vault-create>创建并进入</button>
+        <button class="btn btn--soft" type="button" data-vault-import>导入加密备份</button>
+      </div>
+    </section>
+    <section data-vault-unlock hidden>
+      <p class="vault__note">输入密码解锁。信息加密存在当前浏览器里，密码不对就解不开。</p>
+      <label class="vault__field">密码
+        <input class="vault__input" type="password" data-vault-password autocomplete="current-password">
+      </label>
+      <p class="vault__error" data-vault-error role="alert"></p>
+      <div class="vault__actions">
+        <button class="btn btn--primary" type="button" data-vault-unlock-btn>解锁</button>
+        <button class="btn btn--soft" type="button" data-vault-import>导入加密备份</button>
+        <button class="btn btn--soft" type="button" data-vault-reset>忘记密码，清空本机数据</button>
+      </div>
+    </section>
+    <section data-vault-editor hidden>
+      <label class="vault__field">我的信息
+        <textarea class="vault__textarea" data-vault-text placeholder="把要存放的信息写在这里，点保存后会加密存在当前浏览器里。"></textarea>
+      </label>
+      <p class="vault__status" data-vault-status></p>
+      <p class="vault__error" data-vault-error role="alert"></p>
+      <div class="vault__actions">
+        <button class="btn btn--primary" type="button" data-vault-save>保存</button>
+        <button class="btn btn--soft" type="button" data-vault-export>导出加密备份</button>
+        <button class="btn btn--soft" type="button" data-vault-import>导入加密备份</button>
+        <button class="btn btn--soft" type="button" data-vault-lock>锁定</button>
+      </div>
+      <p class="vault__note">提醒：这里存的是当前浏览器里的一份加密数据，不会自动同步到其他设备。重要信息请定期导出加密备份，换设备时再导入。</p>
+    </section>
+    <input class="vault__file" type="file" accept="application/json,.json" data-vault-file>
   </div>
 </dialog>
 
@@ -1935,6 +2033,268 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
   /* ---------- year ---------- */
   var yearEl = $('[data-year]');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  /* Private vault: hidden entry + password-encrypted notes kept only in
+     this browser (localStorage). Nothing is uploaded and no password or
+     note text is present in the page source. */
+  var KEY = 'ylxhls:vault:v1';
+  var dialog = document.querySelector('[data-vault]');
+  if (!dialog) return;
+  var setupView = dialog.querySelector('[data-vault-setup]');
+  var unlockView = dialog.querySelector('[data-vault-unlock]');
+  var editorView = dialog.querySelector('[data-vault-editor]');
+  var newPw = dialog.querySelector('[data-vault-new-password]');
+  var newPw2 = dialog.querySelector('[data-vault-new-password2]');
+  var pwInput = dialog.querySelector('[data-vault-password]');
+  var textEl = dialog.querySelector('[data-vault-text]');
+  var statusEl = dialog.querySelector('[data-vault-status]');
+  var fileInput = dialog.querySelector('[data-vault-file]');
+  var currentPassword = '';
+  var currentSalt = null;
+
+  function showError(view, msg) {
+    var el = view.querySelector('[data-vault-error]');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.toggleAttribute('data-show', !!msg);
+  }
+  function clearErrors() {
+    [setupView, unlockView, editorView].forEach(function (v) { showError(v, ''); });
+  }
+  function show(view) {
+    [setupView, unlockView, editorView].forEach(function (v) { v.hidden = v !== view; });
+    clearErrors();
+  }
+  function stored() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function b64encode(buf) {
+    var bytes = new Uint8Array(buf);
+    var s = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) {
+      s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(s);
+  }
+  function b64decode(str) {
+    var s = atob(str);
+    var bytes = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
+    return bytes;
+  }
+  function deriveKey(password, salt) {
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: salt, iterations: 210000, hash: 'SHA-256' },
+          base,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt', 'decrypt']
+        );
+      });
+  }
+  function encryptText(password, salt, text) {
+    return deriveKey(password, salt).then(function (key) {
+      var iv = crypto.getRandomValues(new Uint8Array(12));
+      var payload = JSON.stringify({ text: text, updatedAt: new Date().toISOString() });
+      return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(payload))
+        .then(function (data) {
+          return {
+            v: 1,
+            salt: b64encode(salt),
+            iv: b64encode(iv),
+            data: b64encode(data),
+            updatedAt: new Date().toISOString()
+          };
+        });
+    });
+  }
+  function decryptRecord(password, record) {
+    var salt = b64decode(record.salt);
+    return deriveKey(password, salt).then(function (key) {
+      return crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: b64decode(record.iv) },
+        key,
+        b64decode(record.data)
+      );
+    }).then(function (plain) {
+      return { salt: salt, payload: JSON.parse(new TextDecoder().decode(plain)) };
+    });
+  }
+  function saveRecord(record) {
+    localStorage.setItem(KEY, JSON.stringify(record));
+  }
+  function cryptoReady(view) {
+    if (window.crypto && crypto.subtle && window.isSecureContext) return true;
+    showError(view, '当前浏览器环境不支持加密存储，请用 https 打开这个网页再试。');
+    return false;
+  }
+  function openEditor(text, updatedAt) {
+    textEl.value = text || '';
+    statusEl.textContent = updatedAt ? ('上次保存：' + new Date(updatedAt).toLocaleString()) : '';
+    show(editorView);
+    setTimeout(function () { textEl.focus(); }, 40);
+  }
+  function openVault() {
+    if (dialog.open) return;
+    currentPassword = '';
+    pwInput.value = '';
+    newPw.value = '';
+    newPw2.value = '';
+    show(stored() ? unlockView : setupView);
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    setTimeout(function () {
+      var target = stored() ? pwInput : newPw;
+      target.focus();
+    }, 40);
+  }
+  function lock() {
+    currentPassword = '';
+    currentSalt = null;
+    textEl.value = '';
+    pwInput.value = '';
+    if (dialog.open) dialog.close();
+  }
+
+  dialog.querySelector('[data-vault-close]').addEventListener('click', lock);
+  dialog.addEventListener('click', function (e) {
+    var rect = dialog.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) lock();
+  });
+  dialog.addEventListener('close', function () {
+    currentPassword = '';
+    currentSalt = null;
+    textEl.value = '';
+    pwInput.value = '';
+  });
+
+  dialog.querySelector('[data-vault-create]').addEventListener('click', function () {
+    if (!cryptoReady(setupView)) return;
+    var pw = newPw.value;
+    if (pw.length < 6) { showError(setupView, '密码至少 6 位，建议用一句长一点的话。'); return; }
+    if (pw !== newPw2.value) { showError(setupView, '两次输入的密码不一致。'); return; }
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    encryptText(pw, salt, '').then(function (record) {
+      saveRecord(record);
+      currentPassword = pw;
+      currentSalt = salt;
+      newPw.value = '';
+      newPw2.value = '';
+      openEditor('', record.updatedAt);
+    }).catch(function () { showError(setupView, '创建失败，请换个浏览器再试。'); });
+  });
+
+  function tryUnlock() {
+    if (!cryptoReady(unlockView)) return;
+    var record = stored();
+    if (!record) { show(setupView); return; }
+    decryptRecord(pwInput.value, record).then(function (result) {
+      currentPassword = pwInput.value;
+      currentSalt = result.salt;
+      pwInput.value = '';
+      openEditor(result.payload.text, result.payload.updatedAt);
+    }).catch(function () {
+      showError(unlockView, '密码不对，解不开。');
+      pwInput.select();
+    });
+  }
+  dialog.querySelector('[data-vault-unlock-btn]').addEventListener('click', tryUnlock);
+  pwInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlock(); });
+  newPw2.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') dialog.querySelector('[data-vault-create]').click();
+  });
+
+  dialog.querySelector('[data-vault-save]').addEventListener('click', function () {
+    if (!currentPassword || !currentSalt) { lock(); return; }
+    if (!cryptoReady(editorView)) return;
+    encryptText(currentPassword, currentSalt, textEl.value).then(function (record) {
+      saveRecord(record);
+      statusEl.textContent = '已保存：' + new Date(record.updatedAt).toLocaleString();
+      clearErrors();
+    }).catch(function () { showError(editorView, '保存失败，浏览器存储可能已满或被禁用。'); });
+  });
+
+  dialog.querySelector('[data-vault-export]').addEventListener('click', function () {
+    var record = stored();
+    if (!record) { showError(editorView, '还没有可导出的备份。'); return; }
+    var blob = new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'ylxhls-vault-backup.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+
+  Array.prototype.forEach.call(dialog.querySelectorAll('[data-vault-import]'), function (btn) {
+    btn.addEventListener('click', function () { fileInput.click(); });
+  });
+  fileInput.addEventListener('change', function () {
+    var file = fileInput.files && fileInput.files[0];
+    fileInput.value = '';
+    if (!file) return;
+    file.text().then(function (raw) {
+      var record = JSON.parse(raw);
+      if (!record || record.v !== 1 || !record.salt || !record.iv || !record.data) {
+        throw new Error('bad backup');
+      }
+      if (stored() && !window.confirm('导入会覆盖当前浏览器里已存的信息，确定导入吗？')) return;
+      saveRecord(record);
+      currentPassword = '';
+      currentSalt = null;
+      textEl.value = '';
+      show(unlockView);
+      statusEl.textContent = '';
+    }).catch(function () {
+      var view = editorView.hidden ? (unlockView.hidden ? setupView : unlockView) : editorView;
+      showError(view, '这个备份文件读不了，请确认选的是导出的加密备份。');
+    });
+  });
+
+  dialog.querySelector('[data-vault-reset]').addEventListener('click', function () {
+    if (!window.confirm('清空后，当前浏览器里加密存的信息就没了，无法恢复。确定清空吗？')) return;
+    if (!window.confirm('再确认一次：真的清空本机数据？')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    currentPassword = '';
+    currentSalt = null;
+    show(setupView);
+  });
+  dialog.querySelector('[data-vault-lock]').addEventListener('click', lock);
+
+  /* Hidden entry: tap/click the footer name five times, or Ctrl+Shift+Y. */
+  var trigger = document.querySelector('[data-vault-trigger]');
+  var taps = 0;
+  var tapTimer = null;
+  if (trigger) {
+    trigger.addEventListener('click', function () {
+      taps += 1;
+      window.clearTimeout(tapTimer);
+      tapTimer = window.setTimeout(function () { taps = 0; }, 3000);
+      if (taps >= 5) {
+        taps = 0;
+        window.clearTimeout(tapTimer);
+        openVault();
+      }
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'y') {
+      e.preventDefault();
+      openVault();
+    }
+  });
 })();
 </script>
 </body>
