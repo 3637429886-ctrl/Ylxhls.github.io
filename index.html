@@ -1074,13 +1074,33 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
   outline: 0;
 }
 .vault__input:focus, .vault__textarea:focus { border-color: var(--c-accent); box-shadow: 0 0 0 3px var(--c-accent-soft); }
-.vault__textarea { min-height: 16rem; resize: vertical; line-height: 1.75; }
+.vault__textarea { min-height: 10rem; resize: vertical; line-height: 1.75; }
 .vault__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .vault__actions .btn { min-height: 42px; padding: .55rem 1rem; font-size: var(--fs-sm); }
 .vault__error { display: none; font-size: var(--fs-sm); color: #d64545; }
 .vault__error[data-show] { display: block; }
 .vault__status { font-size: var(--fs-xs); color: var(--c-text-faint); }
 .vault__file { display: none; }
+.vault__sections-head { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+.vault__sections-head strong { font-size: var(--fs-md); }
+.vault__sections-head span { font-size: var(--fs-xs); color: var(--c-text-faint); }
+.vault__sections { display: grid; gap: .9rem; }
+.vault__section { border: 1px solid var(--c-line); border-radius: var(--radius-lg); padding: 1rem; display: grid; gap: .75rem; background: var(--c-surface-2); }
+.vault__section-head { display: flex; gap: .6rem; align-items: center; }
+.vault__section-title { flex: 1; min-width: 0; font-weight: 800; }
+.vault__small-btn { min-height: 40px; padding: .45rem .8rem; font-size: var(--fs-xs); flex: none; }
+.vault__links { display: grid; gap: .45rem; }
+.vault__link-row { display: flex; align-items: center; gap: .6rem; padding: .55rem .7rem; border: 1px solid var(--c-line); border-radius: var(--radius-md); background: var(--c-surface); }
+.vault__link-main { flex: 1; min-width: 0; display: grid; gap: .05rem; }
+.vault__link-title { font-weight: 700; color: var(--c-accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vault__link-title:hover { text-decoration: underline; }
+.vault__link-url { font-size: 11px; color: var(--c-text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vault__addlink { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto; gap: .5rem; }
+.vault__addsection { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+.vault__changepw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: .5rem; }
+@media (max-width: 680px) {
+  .vault__addlink, .vault__changepw { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -1677,8 +1697,11 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
   </div>
   <div class="vault__body">
     <section data-vault-setup hidden>
-      <p class="vault__note"><strong>第一次使用，先设置一个密码。</strong>信息只会用这个密码加密后存在当前浏览器里，不会上传到网页或 GitHub，别人打开这个网页也看不到。换设备或清浏览器数据前，请先导出加密备份。密码忘了无法找回。</p>
-      <label class="vault__field">设置密码（至少 6 位，建议用一句长一点的话）
+      <p class="vault__note"><strong>第一次使用，先设置管理员密码。</strong>账号固定为管理员。信息只会用这个密码加密后存在当前浏览器里，不会上传到网页或 GitHub，别人打开这个网页也看不到。换设备或清浏览器数据前，请先导出加密备份。密码忘了无法找回。</p>
+      <label class="vault__field">账号
+        <input class="vault__input" type="text" value="管理员" readonly autocomplete="username">
+      </label>
+      <label class="vault__field">设置密码（至少 10 位，建议用一句长一点的话，不要用短密码）
         <input class="vault__input" type="password" data-vault-new-password autocomplete="new-password">
       </label>
       <label class="vault__field">再输一次
@@ -1691,7 +1714,10 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
       </div>
     </section>
     <section data-vault-unlock hidden>
-      <p class="vault__note">输入密码解锁。信息加密存在当前浏览器里，密码不对就解不开。</p>
+      <p class="vault__note">用管理员账号解锁。信息加密存在当前浏览器里，密码不对就解不开。</p>
+      <label class="vault__field">账号
+        <input class="vault__input" type="text" value="管理员" readonly autocomplete="username">
+      </label>
       <label class="vault__field">密码
         <input class="vault__input" type="password" data-vault-password autocomplete="current-password">
       </label>
@@ -1706,6 +1732,15 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
       <label class="vault__field">我的信息
         <textarea class="vault__textarea" data-vault-text placeholder="把要存放的信息写在这里，点保存后会加密存在当前浏览器里。"></textarea>
       </label>
+      <div class="vault__sections-head">
+        <strong>分类板块</strong>
+        <span>板块名称可以直接改，每个板块里可以添加链接</span>
+      </div>
+      <div class="vault__sections" data-vault-sections></div>
+      <div class="vault__addsection">
+        <input class="vault__input" type="text" data-vault-new-section placeholder="新板块名称，如：常用网站" maxlength="80">
+        <button class="btn btn--soft vault__small-btn" type="button" data-vault-add-section>添加板块</button>
+      </div>
       <p class="vault__status" data-vault-status></p>
       <p class="vault__error" data-vault-error role="alert"></p>
       <div class="vault__actions">
@@ -1714,7 +1749,12 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
         <button class="btn btn--soft" type="button" data-vault-import>导入加密备份</button>
         <button class="btn btn--soft" type="button" data-vault-lock>锁定</button>
       </div>
-      <p class="vault__note">提醒：这里存的是当前浏览器里的一份加密数据，不会自动同步到其他设备。重要信息请定期导出加密备份，换设备时再导入。</p>
+      <div class="vault__changepw">
+        <input class="vault__input" type="password" data-vault-change-password placeholder="新密码（至少 10 位）" autocomplete="new-password">
+        <input class="vault__input" type="password" data-vault-change-password2 placeholder="再输一次新密码" autocomplete="new-password">
+        <button class="btn btn--soft vault__small-btn" type="button" data-vault-change-password-btn>修改密码</button>
+      </div>
+      <p class="vault__note">提醒：这里存的是当前浏览器里的一份加密数据，不会自动同步到其他设备。添加板块、链接后会自动保存；改文字后请点保存。重要信息请定期导出加密备份，换设备时再导入。</p>
     </section>
     <input class="vault__file" type="file" accept="application/json,.json" data-vault-file>
   </div>
@@ -2052,10 +2092,16 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
   var newPw2 = dialog.querySelector('[data-vault-new-password2]');
   var pwInput = dialog.querySelector('[data-vault-password]');
   var textEl = dialog.querySelector('[data-vault-text]');
+  var sectionsEl = dialog.querySelector('[data-vault-sections]');
+  var newSectionInput = dialog.querySelector('[data-vault-new-section]');
+  var changePw = dialog.querySelector('[data-vault-change-password]');
+  var changePw2 = dialog.querySelector('[data-vault-change-password2]');
   var statusEl = dialog.querySelector('[data-vault-status]');
   var fileInput = dialog.querySelector('[data-vault-file]');
   var currentPassword = '';
   var currentSalt = null;
+  var currentSections = [];
+  var ITERATIONS = 600000;
 
   function showError(view, msg) {
     var el = view.querySelector('[data-vault-error]');
@@ -2090,11 +2136,11 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
     for (var i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
     return bytes;
   }
-  function deriveKey(password, salt) {
+  function deriveKey(password, salt, iterations) {
     return crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey'])
       .then(function (base) {
         return crypto.subtle.deriveKey(
-          { name: 'PBKDF2', salt: salt, iterations: 210000, hash: 'SHA-256' },
+          { name: 'PBKDF2', salt: salt, iterations: iterations || ITERATIONS, hash: 'SHA-256' },
           base,
           { name: 'AES-GCM', length: 256 },
           false,
@@ -2102,25 +2148,27 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
         );
       });
   }
-  function encryptText(password, salt, text) {
-    return deriveKey(password, salt).then(function (key) {
+  function encryptPayload(password, salt, payload) {
+    return deriveKey(password, salt, ITERATIONS).then(function (key) {
       var iv = crypto.getRandomValues(new Uint8Array(12));
-      var payload = JSON.stringify({ text: text, updatedAt: new Date().toISOString() });
-      return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(payload))
+      payload.updatedAt = new Date().toISOString();
+      return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(JSON.stringify(payload)))
         .then(function (data) {
           return {
             v: 1,
+            iterations: ITERATIONS,
             salt: b64encode(salt),
             iv: b64encode(iv),
             data: b64encode(data),
-            updatedAt: new Date().toISOString()
+            updatedAt: payload.updatedAt
           };
         });
     });
   }
   function decryptRecord(password, record) {
     var salt = b64decode(record.salt);
-    return deriveKey(password, salt).then(function (key) {
+    /* Records created before iterations were stored used 210000. */
+    return deriveKey(password, salt, record.iterations || 210000).then(function (key) {
       return crypto.subtle.decrypt(
         { name: 'AES-GCM', iv: b64decode(record.iv) },
         key,
@@ -2138,11 +2186,181 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
     showError(view, '当前浏览器环境不支持加密存储，请用 https 打开这个网页再试。');
     return false;
   }
-  function openEditor(text, updatedAt) {
-    textEl.value = text || '';
-    statusEl.textContent = updatedAt ? ('上次保存：' + new Date(updatedAt).toLocaleString()) : '';
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  function normalizeUrl(raw) {
+    var value = String(raw || '').trim();
+    if (!value) return null;
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(value)) value = 'https://' + value;
+    try {
+      var url = new URL(value);
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+      return url.href;
+    } catch (e) { return null; }
+  }
+  function normalizeSections(input) {
+    if (!Array.isArray(input)) return [];
+    return input.slice(0, 100).map(function (section) {
+      var links = Array.isArray(section && section.links) ? section.links : [];
+      return {
+        id: String((section && section.id) || uid()),
+        title: String((section && section.title) || '未命名板块').slice(0, 80),
+        links: links.slice(0, 500).map(function (link) {
+          var url = normalizeUrl(link && link.url);
+          if (!url) return null;
+          return {
+            id: String((link && link.id) || uid()),
+            title: String((link && link.title) || url).slice(0, 120),
+            url: url
+          };
+        }).filter(Boolean)
+      };
+    });
+  }
+  function collectPayload() {
+    return { version: 2, text: textEl.value, sections: currentSections };
+  }
+  function saveVault() {
+    if (!currentPassword || !currentSalt) return Promise.reject(new Error('locked'));
+    return encryptPayload(currentPassword, currentSalt, collectPayload()).then(function (record) {
+      saveRecord(record);
+      statusEl.textContent = '已保存：' + new Date(record.updatedAt).toLocaleString();
+      clearErrors();
+      return record;
+    });
+  }
+  function autoSave() {
+    saveVault().catch(function () {
+      showError(editorView, '自动保存失败，浏览器存储可能已满或被禁用。');
+    });
+  }
+  function renderSections() {
+    sectionsEl.textContent = '';
+    if (!currentSections.length) {
+      var empty = document.createElement('p');
+      empty.className = 'vault__note';
+      empty.textContent = '还没有板块，在下面输入名称添加一个，比如“常用网站”“账号”“备忘”。';
+      sectionsEl.appendChild(empty);
+      return;
+    }
+    currentSections.forEach(function (section) {
+      var box = document.createElement('div');
+      box.className = 'vault__section';
+
+      var head = document.createElement('div');
+      head.className = 'vault__section-head';
+      var titleInput = document.createElement('input');
+      titleInput.className = 'vault__input vault__section-title';
+      titleInput.type = 'text';
+      titleInput.maxLength = 80;
+      titleInput.value = section.title;
+      titleInput.setAttribute('aria-label', '板块名称');
+      titleInput.addEventListener('change', function () {
+        section.title = titleInput.value.trim() || '未命名板块';
+        titleInput.value = section.title;
+        autoSave();
+      });
+      var deleteSection = document.createElement('button');
+      deleteSection.className = 'btn btn--soft vault__small-btn';
+      deleteSection.type = 'button';
+      deleteSection.textContent = '删除板块';
+      deleteSection.addEventListener('click', function () {
+        if (!window.confirm('删除板块“' + section.title + '”和里面的链接吗？')) return;
+        currentSections = currentSections.filter(function (s) { return s.id !== section.id; });
+        renderSections();
+        autoSave();
+      });
+      head.appendChild(titleInput);
+      head.appendChild(deleteSection);
+      box.appendChild(head);
+
+      var linksBox = document.createElement('div');
+      linksBox.className = 'vault__links';
+      if (!section.links.length) {
+        var noLinks = document.createElement('p');
+        noLinks.className = 'vault__note';
+        noLinks.textContent = '这个板块还没有链接。';
+        linksBox.appendChild(noLinks);
+      }
+      section.links.forEach(function (link) {
+        var row = document.createElement('div');
+        row.className = 'vault__link-row';
+        var main = document.createElement('div');
+        main.className = 'vault__link-main';
+        var anchor = document.createElement('a');
+        anchor.className = 'vault__link-title';
+        anchor.href = link.url;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+        anchor.textContent = link.title;
+        var urlText = document.createElement('span');
+        urlText.className = 'vault__link-url';
+        urlText.textContent = link.url;
+        main.appendChild(anchor);
+        main.appendChild(urlText);
+        var deleteLink = document.createElement('button');
+        deleteLink.className = 'btn btn--soft vault__small-btn';
+        deleteLink.type = 'button';
+        deleteLink.textContent = '删除';
+        deleteLink.addEventListener('click', function () {
+          section.links = section.links.filter(function (l) { return l.id !== link.id; });
+          renderSections();
+          autoSave();
+        });
+        row.appendChild(main);
+        row.appendChild(deleteLink);
+        linksBox.appendChild(row);
+      });
+      box.appendChild(linksBox);
+
+      var addRow = document.createElement('div');
+      addRow.className = 'vault__addlink';
+      var linkTitle = document.createElement('input');
+      linkTitle.className = 'vault__input';
+      linkTitle.type = 'text';
+      linkTitle.maxLength = 120;
+      linkTitle.placeholder = '链接名称';
+      var linkUrl = document.createElement('input');
+      linkUrl.className = 'vault__input';
+      linkUrl.type = 'url';
+      linkUrl.placeholder = '链接，如 example.com 或 https://…';
+      var addLink = document.createElement('button');
+      addLink.className = 'btn btn--soft vault__small-btn';
+      addLink.type = 'button';
+      addLink.textContent = '添加链接';
+      function doAddLink() {
+        var url = normalizeUrl(linkUrl.value);
+        if (!url) {
+          showError(editorView, '链接格式不对，只支持 http / https 链接。');
+          linkUrl.focus();
+          return;
+        }
+        section.links.push({
+          id: uid(),
+          title: linkTitle.value.trim() || new URL(url).hostname,
+          url: url
+        });
+        renderSections();
+        autoSave();
+      }
+      addLink.addEventListener('click', doAddLink);
+      linkUrl.addEventListener('keydown', function (e) { if (e.key === 'Enter') doAddLink(); });
+      addRow.appendChild(linkTitle);
+      addRow.appendChild(linkUrl);
+      addRow.appendChild(addLink);
+      box.appendChild(addRow);
+
+      sectionsEl.appendChild(box);
+    });
+  }
+  function openEditor(payload) {
+    payload = payload || {};
+    textEl.value = payload.text || '';
+    currentSections = normalizeSections(payload.sections);
+    renderSections();
+    statusEl.textContent = payload.updatedAt ? ('上次保存：' + new Date(payload.updatedAt).toLocaleString()) : '';
     show(editorView);
-    setTimeout(function () { textEl.focus(); }, 40);
   }
   function openVault() {
     if (dialog.open) return;
@@ -2158,11 +2376,18 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
       target.focus();
     }, 40);
   }
-  function lock() {
+  function clearEditor() {
     currentPassword = '';
     currentSalt = null;
+    currentSections = [];
     textEl.value = '';
+    sectionsEl.textContent = '';
     pwInput.value = '';
+    changePw.value = '';
+    changePw2.value = '';
+  }
+  function lock() {
+    clearEditor();
     if (dialog.open) dialog.close();
   }
 
@@ -2171,26 +2396,21 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
     var rect = dialog.getBoundingClientRect();
     if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) lock();
   });
-  dialog.addEventListener('close', function () {
-    currentPassword = '';
-    currentSalt = null;
-    textEl.value = '';
-    pwInput.value = '';
-  });
+  dialog.addEventListener('close', clearEditor);
 
   dialog.querySelector('[data-vault-create]').addEventListener('click', function () {
     if (!cryptoReady(setupView)) return;
     var pw = newPw.value;
-    if (pw.length < 6) { showError(setupView, '密码至少 6 位，建议用一句长一点的话。'); return; }
+    if (pw.length < 10) { showError(setupView, '密码至少 10 位，建议用一句长一点的话，不要用短密码。'); return; }
     if (pw !== newPw2.value) { showError(setupView, '两次输入的密码不一致。'); return; }
     var salt = crypto.getRandomValues(new Uint8Array(16));
-    encryptText(pw, salt, '').then(function (record) {
+    encryptPayload(pw, salt, { version: 2, text: '', sections: [] }).then(function (record) {
       saveRecord(record);
       currentPassword = pw;
       currentSalt = salt;
       newPw.value = '';
       newPw2.value = '';
-      openEditor('', record.updatedAt);
+      openEditor({ text: '', sections: [], updatedAt: record.updatedAt });
     }).catch(function () { showError(setupView, '创建失败，请换个浏览器再试。'); });
   });
 
@@ -2202,7 +2422,7 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
       currentPassword = pwInput.value;
       currentSalt = result.salt;
       pwInput.value = '';
-      openEditor(result.payload.text, result.payload.updatedAt);
+      openEditor(result.payload);
     }).catch(function () {
       showError(unlockView, '密码不对，解不开。');
       pwInput.select();
@@ -2217,11 +2437,37 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
   dialog.querySelector('[data-vault-save]').addEventListener('click', function () {
     if (!currentPassword || !currentSalt) { lock(); return; }
     if (!cryptoReady(editorView)) return;
-    encryptText(currentPassword, currentSalt, textEl.value).then(function (record) {
+    saveVault().catch(function () {
+      showError(editorView, '保存失败，浏览器存储可能已满或被禁用。');
+    });
+  });
+
+  function doAddSection() {
+    var title = newSectionInput.value.trim() || '新板块';
+    currentSections.push({ id: uid(), title: title.slice(0, 80), links: [] });
+    newSectionInput.value = '';
+    renderSections();
+    autoSave();
+  }
+  dialog.querySelector('[data-vault-add-section]').addEventListener('click', doAddSection);
+  newSectionInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') doAddSection(); });
+
+  dialog.querySelector('[data-vault-change-password-btn]').addEventListener('click', function () {
+    if (!currentPassword || !currentSalt) { lock(); return; }
+    if (!cryptoReady(editorView)) return;
+    var pw = changePw.value;
+    if (pw.length < 10) { showError(editorView, '新密码至少 10 位，建议用一句长一点的话。'); return; }
+    if (pw !== changePw2.value) { showError(editorView, '两次输入的新密码不一致。'); return; }
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    encryptPayload(pw, salt, collectPayload()).then(function (record) {
       saveRecord(record);
-      statusEl.textContent = '已保存：' + new Date(record.updatedAt).toLocaleString();
+      currentPassword = pw;
+      currentSalt = salt;
+      changePw.value = '';
+      changePw2.value = '';
+      statusEl.textContent = '密码已修改，旧密码不能再解锁。已保存：' + new Date(record.updatedAt).toLocaleString();
       clearErrors();
-    }).catch(function () { showError(editorView, '保存失败，浏览器存储可能已满或被禁用。'); });
+    }).catch(function () { showError(editorView, '修改密码失败，请再试一次。'); });
   });
 
   dialog.querySelector('[data-vault-export]').addEventListener('click', function () {
@@ -2252,9 +2498,7 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
       }
       if (stored() && !window.confirm('导入会覆盖当前浏览器里已存的信息，确定导入吗？')) return;
       saveRecord(record);
-      currentPassword = '';
-      currentSalt = null;
-      textEl.value = '';
+      clearEditor();
       show(unlockView);
       statusEl.textContent = '';
     }).catch(function () {
@@ -2267,8 +2511,7 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
     if (!window.confirm('清空后，当前浏览器里加密存的信息就没了，无法恢复。确定清空吗？')) return;
     if (!window.confirm('再确认一次：真的清空本机数据？')) return;
     try { localStorage.removeItem(KEY); } catch (e) {}
-    currentPassword = '';
-    currentSalt = null;
+    clearEditor();
     show(setupView);
   });
   dialog.querySelector('[data-vault-lock]').addEventListener('click', lock);
