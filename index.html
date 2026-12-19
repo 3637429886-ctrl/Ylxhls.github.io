@@ -1028,6 +1028,15 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
 .site-card__glyph .icon { transition: transform var(--dur-slow) var(--ease-spring); }
 .site-card:hover .site-card__glyph { transform: scale(1.1) rotate(-3deg); }
 .site-card__cover { aspect-ratio: 16 / 7; }
+/* ===== sticks badge (2026-12-19, local) ===== */
+.site-card:hover .site-card__cover::after { z-index: 1; pointer-events: none; }
+.site-card__sticks {
+  position: absolute; inset-block-start: .9rem; inset-inline-end: .9rem; z-index: 3;
+  padding: .2rem .55rem; border-radius: var(--radius-full);
+  font-size: 10.5px; font-weight: 700; letter-spacing: .06em;
+  color: #2a1c05; background: rgba(255, 211, 154, .92);
+  border: 1px solid rgba(240, 146, 31, .55); backdrop-filter: blur(6px);
+}
 .catfilter button[aria-pressed="true"] { box-shadow: var(--shadow-sm); }
 .site-card__body { padding: 1.05rem 1.25rem 1.2rem; }
 
@@ -1371,6 +1380,7 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
 
         <article class="card card--spotlight site-card" data-category="video" data-tone="warm" data-reveal>
           <div class="site-card__cover">
+            <span class="site-card__sticks" title="需要梯子">需要7根木棍</span>
             <span class="site-card__badge">动画视频 · 分享站</span>
             <span class="site-card__glyph" aria-hidden="true">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m10 9 5 3-5 3V9Z"></path></svg>
@@ -1395,6 +1405,7 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
 
         <article class="card card--spotlight site-card" data-category="video" data-reveal>
           <div class="site-card__cover">
+            <span class="site-card__sticks" title="需要梯子">需要7根木棍</span>
             <span class="site-card__badge">H动漫 · 里番在线看</span>
             <span class="site-card__glyph" aria-hidden="true">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m10 9 5 3-5 3V9Z"></path></svg>
@@ -1419,6 +1430,7 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
 
         <article class="card card--spotlight site-card" data-category="illustration" data-reveal>
           <div class="site-card__cover">
+            <span class="site-card__sticks" title="需要梯子">需要7根木棍</span>
             <span class="site-card__badge">插画 · 漫画</span>
             <span class="site-card__glyph" aria-hidden="true">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"></path><path d="m4 15 5-5 4 4 3-3 4 4"></path></svg>
@@ -2005,9 +2017,9 @@ a.panel-card__row:hover { background: rgba(111, 232, 210, .07); }
     { t: '次元世界', c: '资源站', k: '游戏资源 文件库 下载 密码 电脑游戏 模拟器 分类 游戏资源', href: 'https://abc.gamedownload.vip/', external: true },
     { t: '梓澪の妙妙屋', c: '资源站', k: 'galgame 资源库 游戏 搜索 AI 助手 分类 游戏资源', href: 'https://gal.games/', external: true },
     { t: '老王论坛', c: '资源站', k: '老王论坛 论坛 登录 App 下载 分类 论坛', href: 'https://laowang.vip/member.php?mod=logging&action=login&referer=%2Fa%2Fapp_download%2F%3Fsrc%3Dandroid', external: true },
-    { t: 'Iwara', c: '资源站', k: 'iwara 动画视频 MMD 视频 搜索 标签 分类 视频', href: 'https://www.iwara.tv/', external: true },
-    { t: 'Hanime1', c: '资源站', k: 'hanime1 h站 H动漫 里番 动画视频 3D MMD 分类 视频', href: 'https://hanime1.me/', external: true },
-    { t: 'Pixiv', c: '资源站', k: 'pixiv 插画 漫画 投稿 标签 搜索 作者 分类 插画', href: 'https://www.pixiv.net/', external: true },
+    { t: 'Iwara', c: '资源站', k: 'iwara 动画视频 MMD 视频 搜索 标签 分类 视频 7根木棍 梯子', href: 'https://www.iwara.tv/', external: true },
+    { t: 'Hanime1', c: '资源站', k: 'hanime1 h站 H动漫 里番 动画视频 3D MMD 分类 视频 7根木棍 梯子', href: 'https://hanime1.me/', external: true },
+    { t: 'Pixiv', c: '资源站', k: 'pixiv 插画 漫画 投稿 标签 搜索 作者 分类 插画 7根木棍 梯子', href: 'https://www.pixiv.net/', external: true },
     { t: '流年酱的游戏小窝', c: '资源站', k: '流年酱 游戏小窝 游戏资源 免费下载 ACT RPG SLG 分类 游戏资源', href: 'https://liuniang.fun/', external: true },
     { t: 'acfan', c: '资源站', k: 'acfan ACG 漫画 番剧 同人 分类 其他', href: 'https://acfan.com/', external: true },
     { t: '66jc', c: '资源站', k: '66jc 登录 入口 分类 其他', href: 'https://666.66jc.top/#/login', external: true },
